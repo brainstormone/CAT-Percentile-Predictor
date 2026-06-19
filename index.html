@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT 2026 Percentile Predictor Pro</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark py-3">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-bar-chart-line-fill"></i>
+                CAT Predictor Pro
+            </a>
+
+            <button id="themeToggle" class="btn btn-outline-light">
+                <i class="bi bi-moon-stars-fill"></i>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+
+        <div class="container text-center">
+
+            <h1 class="hero-title">
+                CAT 2026 Percentile Predictor
+            </h1>
+
+            <p class="hero-subtitle">
+                Predict your expected percentile, analyze your performance,
+                and discover how close you are to the 99+ percentile club.
+            </p>
+
+            <a href="#predictor" class="btn hero-btn">
+                Predict My Percentile
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="container mb-5">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="glass-card stat-card">
+                    <h2 id="applicantsCounter">300000+</h2>
+                    <p>Expected Applicants</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card stat-card">
+                    <h2>99+</h2>
+                    <p>Target Percentile</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card stat-card">
+                    <h2>66</h2>
+                    <p>Questions in CAT</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Predictor Section -->
+    <section id="predictor" class="container mb-5">
+
+        <div class="glass-card predictor-card">
+
+            <h2 class="section-title text-center mb-4">
+                Enter Your Scores
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        VARC Score
+                    </label>
+
+                    <input type="number"
+                        id="varc"
+                        class="form-control custom-input"
+                        placeholder="Enter VARC Score">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        DILR Score
+                    </label>
+
+                    <input type="number"
+                        id="dilr"
+                        class="form-control custom-input"
+                        placeholder="Enter DILR Score">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">
+                        QA Score
+                    </label>
+
+                    <input type="number"
+                        id="qa"
+                        class="form-control custom-input"
+                        placeholder="Enter QA Score">
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5">
+
+                <button id="predictBtn" class="btn predict-btn">
+                    Predict Percentile
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Result Section -->
+    <section class="container mb-5">
+
+        <div class="glass-card text-center result-card">
+
+            <h2>
+                Predicted Percentile
+            </h2>
+
+            <div id="percentileDisplay">
+                0.00
+            </div>
+
+            <div id="totalScoreDisplay">
+                Total Score: 0
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Analysis Cards -->
+    <section class="container mb-5">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <div id="varcAnalysis" class="glass-card analysis-card">
+                    VARC Analysis
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div id="dilrAnalysis" class="glass-card analysis-card">
+                    DILR Analysis
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div id="qaAnalysis" class="glass-card analysis-card">
+                    QA Analysis
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Radar Chart -->
+    <section class="container mb-5">
+
+        <div class="glass-card chart-card">
+
+            <h2 class="section-title text-center">
+                Section Performance
+            </h2>
+
+            <canvas id="radarChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- Countdown -->
+    <section class="container mb-5">
+
+        <div class="glass-card countdown-card text-center">
+
+            <h2>
+                CAT 2026 Countdown
+            </h2>
+
+            <div id="countdown">
+
+                <div class="count-box">
+                    <span id="days">0</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="count-box">
+                    <span id="hours">0</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="count-box">
+                    <span id="minutes">0</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="count-box">
+                    <span id="seconds">0</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Recommendations -->
+    <section class="container mb-5">
+
+        <div class="glass-card">
+
+            <h2 class="section-title">
+                Strategy Recommendations
+            </h2>
+
+            <div id="recommendations">
+
+                Enter your scores and click Predict to receive
+                personalized recommendations.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container text-center">
+
+            <h4>
+                CAT 2026 Percentile Predictor Pro
+            </h4>
+
+            <p>
+                Built using HTML, CSS, Bootstrap, JavaScript and Chart.js
+            </p>
+
+            <p class="footer-note">
+                Predict • Analyze • Improve • Succeed
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
